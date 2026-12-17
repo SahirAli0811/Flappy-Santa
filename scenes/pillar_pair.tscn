@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/pillar_pair.gd" id="1_pillar"]
+[ext_resource type="Texture2D" path="res://assets/pillar.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pipe"]
+size = Vector2(54, 316)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_score"]
+size = Vector2(16, 160)
+
+[node name="PillarPair" type="Node2D"]
+script = ExtResource("1_pillar")
+
+[node name="TopPillar" type="Area2D" parent="."]
+position = Vector2(0, -238)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPillar"]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPillar"]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="BottomPillar" type="Area2D" parent="."]
+position = Vector2(0, 238)
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPillar"]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPillar"]
+shape = SubResource("RectangleShape2D_pipe")
+
+[node name="ScoreZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone"]
+shape = SubResource("RectangleShape2D_score")
