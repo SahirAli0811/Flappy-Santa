@@ -18,10 +18,8 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Tilt Santa smoothly based on vertical velocity
 	rotation = clamp(velocity.y * 0.0012, -0.45, 0.75)
 
-	# Check top/bottom screen bounds
 	if position.y < 16.0:
 		position.y = 16.0
 		velocity.y = 0.0

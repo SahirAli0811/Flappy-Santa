@@ -13,10 +13,8 @@ func _ready() -> void:
 	$ShootTimer.start()
 
 func _process(delta: float) -> void:
-	# Slide Aly into position on the right side before the 100th pillar
 	if position.x > 395.0:
 		position.x -= 140.0 * delta
-	# Bob up and down smoothly
 	move_time += delta * 2.4
 	position.y = base_y + sin(move_time) * 115.0
 
@@ -27,7 +25,6 @@ func _on_shoot_timer_timeout() -> void:
 	bullet.global_position = $GunSprite/Muzzle.global_position
 	if target_santa != null and is_instance_valid(target_santa):
 		var dir := (target_santa.global_position - bullet.global_position).normalized()
-		# Aim toward Santa while always moving left
 		dir.x = min(dir.x, -0.5)
 		dir = dir.normalized()
 		bullet.velocity = dir * 290.0

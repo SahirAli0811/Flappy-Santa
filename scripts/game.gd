@@ -24,18 +24,15 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if game_ended:
 		return
-	# Scroll ground texture horizontally
 	$Ground.region_rect.position.x += 175.0 * delta
 
 func _on_spawn_timer_timeout() -> void:
 	if game_ended:
 		return
 
-	# Spawn Aly right before the 100th pillar (after 98th pillar spawns / approaching 99-100)
 	if spawned_pillars >= MAX_SCORE - 2 and not aly_spawned:
 		_spawn_aly()
 
-	# Stop spawning beyond the 100th pillar
 	if spawned_pillars >= MAX_SCORE:
 		$SpawnTimer.stop()
 		return
@@ -49,7 +46,7 @@ func _on_spawn_timer_timeout() -> void:
 
 	if spawned_pillars == MAX_SCORE:
 		pillar.is_goal_pillar = true
-		pillar.modulate = Color(1.0, 0.92, 0.55) # Golden highlight for 100th pillar
+		pillar.modulate = Color(1.0, 0.92, 0.55) 
 
 	$WorldContainer.add_child(pillar)
 
