@@ -15,6 +15,11 @@
  
 ---
 
+# ART
+## the art for this is fully made by me in krita and ibis paint x but i didnt start the lapse i had also said it to aly 
+## the aly image is just his pfp with blur effect on it bro 
+---
+
 # image
 
 ![Flappy Santa](/Image/Game.png)
