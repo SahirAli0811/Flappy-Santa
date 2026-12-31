@@ -1,0 +1,5 @@
+res://scenes/aly_boss.tscn
+res://scripts/pillar_pair.gd
+res://scripts/bullet.gd
+res://scripts/aly_boss.gd
+res://scripts/game.gd

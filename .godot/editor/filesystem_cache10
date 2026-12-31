@@ -1,6 +1,7 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797481062
-README.md::TextFile::-1::1797398249::0::1::::<><><>0<>0<><>::
+::res://::1798714118
+export_presets.cfg::TextFile::-1::1797481380::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1797482267::0::1::::<><><>0<>0<><>::
 ::res://assets/::1797480371
 aly.png::CompressedTexture2D::5939868136738275120::1797398250::1797398285::1::::<><><>0<>0<>bc59b633aaa292aa55ed676298622231<>res://.godot/imported/aly.png-94a8fbe9b6e5a7ce6b562eb0910d7ae0.ctex::
 bg.png::CompressedTexture2D::7822920984181412617::1797398249::1797398285::1::::<><><>0<>0<>2353173dd9ef9075457ad26e1f923300<>res://.godot/imported/bg.png-23a59c2e9cba2223a50fa3fe41b70b25.ctex::
@@ -9,6 +10,8 @@ ground.png::CompressedTexture2D::3665416744016344298::1797398249::1797398285::1:
 gun.png::CompressedTexture2D::5501091000975711168::1797398250::1797398285::1::::<><><>0<>0<>6236b1379dfd61a8659fb932915c30b1<>res://.godot/imported/gun.png-312878ca3ec850766373eb6a5040d08e.ctex::
 pillar.png::CompressedTexture2D::1702778387436379432::1797398250::1797398285::1::::<><><>0<>0<>2817733ea517efc367ef23141235f292<>res://.godot/imported/pillar.png-b1bb7f0d83019ae69ac14eb27feb16b0.ctex::
 santa.png::CompressedTexture2D::7977309429413381103::1797398250::1797398285::1::::<><><>0<>0<>a6cc024625df93f6f4569cbc5a8df855<>res://.godot/imported/santa.png-5e6369d2703b759b92f6b2990ec4178f.ctex::
+::res://Image/::1797482236
+Game.png::CompressedTexture2D::1037966310833809438::1797481949::1798714119::1::::<><><>0<>0<>de35085921b60a1eb546eade87cc786d<>res://.godot/imported/Game.png-9307e1959671b6c27ae7c8b11028fc70.ctex::
 ::res://scenes/::1797480371
 aly_boss.tscn::PackedScene::-1::1797398249::0::1::::<><><>0<>0<><>::res://scripts/aly_boss.gd<>res://assets/aly.png<>res://assets/gun.png
 bullet.tscn::PackedScene::-1::1797398249::0::1::::<><><>0<>0<><>::res://scripts/bullet.gd<>res://assets/bullet.png
@@ -17,9 +20,9 @@ main_menu.tscn::PackedScene::-1::1797398249::0::1::::<><><>0<>0<><>::res://scrip
 pillar_pair.tscn::PackedScene::-1::1797398249::0::1::::<><><>0<>0<><>::res://scripts/pillar_pair.gd<>res://assets/pillar.png
 santa.tscn::PackedScene::-1::1797398249::0::1::::<><><>0<>0<><>::res://scripts/santa.gd<>res://assets/santa.png
 ::res://scripts/::1797480371
-aly_boss.gd::GDScript::6628319431140681096::1797398249::0::1::::<>Node2D<><>0<>0<><>::
+aly_boss.gd::GDScript::6628319431140681096::1797485162::0::1::::<>Node2D<><>0<>0<><>::
 bullet.gd::GDScript::3174832281240778207::1797398249::0::1::::<>Area2D<><>0<>0<><>::
-game.gd::GDScript::21856500479411559::1797398249::0::1::::<>Node2D<><>0<>0<><>::
+game.gd::GDScript::21856500479411559::1797485214::0::1::::<>Node2D<><>0<>0<><>::
 main_menu.gd::GDScript::3901601767624307240::1797398249::0::1::::<>Control<><>0<>0<><>::
 pillar_pair.gd::GDScript::2830735675860305864::1797398249::0::1::::<>Node2D<><>0<>0<><>::
-santa.gd::GDScript::7710445779114578721::1797398249::0::1::::<>CharacterBody2D<><>0<>0<><>::
+santa.gd::GDScript::7710445779114578721::1797485244::0::1::::<>CharacterBody2D<><>0<>0<><>::

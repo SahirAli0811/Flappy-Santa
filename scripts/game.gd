@@ -24,15 +24,18 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if game_ended:
 		return
+	# Scroll ground texture horizontally
 	$Ground.region_rect.position.x += 175.0 * delta
 
 func _on_spawn_timer_timeout() -> void:
 	if game_ended:
 		return
 
+	# Spawn Aly right before the 100th pillar (after 98th pillar spawns / approaching 99-100)
 	if spawned_pillars >= MAX_SCORE - 2 and not aly_spawned:
 		_spawn_aly()
 
+	# Stop spawning beyond the 100th pillar
 	if spawned_pillars >= MAX_SCORE:
 		$SpawnTimer.stop()
 		return
@@ -46,7 +49,7 @@ func _on_spawn_timer_timeout() -> void:
 
 	if spawned_pillars == MAX_SCORE:
 		pillar.is_goal_pillar = true
-		pillar.modulate = Color(1.0, 0.92, 0.55) 
+		pillar.modulate = Color(1.0, 0.92, 0.55) # Golden highlight for 100th pillar
 
 	$WorldContainer.add_child(pillar)
 
@@ -82,14 +85,25 @@ func _on_pillar_scored() -> void:
 func _update_hud() -> void:
 	$UI/ScoreLabel.text = "Score: %d / %d" % [score, MAX_SCORE]
 
+func _freeze_world() -> void:
+	$SpawnTimer.stop()
+	$Santa.is_dead = true
+	$SnowParticles.speed_scale = 0.0
+
+	if is_instance_valid(aly_instance):
+		aly_instance.is_frozen = true
+		aly_instance.get_node("ShootTimer").stop()
+
+	# Freeze every pillar and bullet currently in the world
+	for child in $WorldContainer.get_children():
+		if "is_frozen" in child:
+			child.is_frozen = true
+
 func _on_game_over() -> void:
 	if game_ended:
 		return
 	game_ended = true
-	$Santa.is_dead = true
-	$SpawnTimer.stop()
-	if is_instance_valid(aly_instance):
-		aly_instance.get_node("ShootTimer").stop()
+	_freeze_world()
 	$UI/EndPanel/VBox/TitleLabel.text = "GAME OVER!"
 	$UI/EndPanel/VBox/SubLabel.text = "Final Score: %d / 100" % score
 	$UI/EndPanel.visible = true
@@ -98,10 +112,7 @@ func _on_victory() -> void:
 	if game_ended:
 		return
 	game_ended = true
-	$Santa.is_dead = true
-	$SpawnTimer.stop()
-	if is_instance_valid(aly_instance):
-		aly_instance.get_node("ShootTimer").stop()
+	_freeze_world()
 	$UI/EndPanel/VBox/TitleLabel.text = "MERRY CHRISTMAS! YOU WIN!"
 	$UI/EndPanel/VBox/SubLabel.text = "You survived Aly & scored 100/100!"
 	$UI/EndPanel.visible = true
